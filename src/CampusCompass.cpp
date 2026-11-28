@@ -1,7 +1,6 @@
 #include "CampusCompass.h"
 
 #include <algorithm>
-#include <cctype>
 #include <fstream>
 #include <functional>
 #include <iostream>
