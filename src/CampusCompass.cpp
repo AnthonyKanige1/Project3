@@ -466,6 +466,10 @@ bool CampusCompass::ParseCommand(const std::string& command, std::ostream& outpu
             }
             codes.push_back(code);
         }
+        std::string extra;
+        if (input >> extra) {
+            return Status(false, output);
+        }
         return Status(Insert(name, id, residence, codes), output);
     }
 
