@@ -11,13 +11,13 @@
 class Graph {
 public:
     using Time = long long;
-    struct Paths {
+    struct Paths 
+    {
         std::map<int, Time> distance;
         std::map<int, int> previous;
     };
 
-    bool AddRoad(int from, int to, int minutes,
-                 const std::string& fromName, const std::string& toName);
+    bool AddRoad(int from, int to,int minutes, const std::string& fromName, const std::string& toName);
     bool HasLocation(int location) const;
     std::string EdgeStatus(int from, int to) const;
     bool ToggleEdgesClosure(const std::vector<std::pair<int, int>>& endpoints);
@@ -35,7 +35,7 @@ private:
     static std::pair<int, int> RoadKey(int from, int to);
     static int OtherEnd(const Road& road, int location);
     std::vector<Road> roads;
-    std::map<std::pair<int, int>, std::size_t> roadIndex;
+    std::map<std::pair<int, int>,std::size_t> roadIndex;
     std::map<int, std::vector<std::size_t>> neighbors;
     std::map<int, std::string> locationNames;
 };
@@ -45,7 +45,7 @@ class CampusCompass {
 public:
     bool ParseCSV(const std::string& edgesFilepath, const std::string& classesFilepath);
     bool ParseCommand(const std::string& command);
-    bool ParseCommand(const std::string& command, std::ostream& output);
+    bool ParseCommand(const std::string& command,std::ostream& output);
 
 private:
     struct Course {
@@ -58,13 +58,12 @@ private:
         int residence;
         std::vector<std::string> classes;
     };
+
     bool HasCourse(const std::string& code) const;
-    bool Insert(const std::string& name, const std::string& id, int residence,
-                const std::vector<std::string>& codes);
+    bool Insert(const std::string& name, const std::string& id,int residence, const std::vector<std::string>& codes);
     bool Remove(const std::string& id);
-    bool DropClass(const std::string& id, const std::string& code);
-    bool ReplaceClass(const std::string& id, const std::string& oldCode,
-                      const std::string& newCode);
+    bool DropClass(const std::string& id, conststd::string& code);
+    bool ReplaceClass(const std::string& id, const std::string& oldCode, const std::string& newCode);
     std::size_t RemoveClass(const std::string& code);
     void PrintShortestEdges(const Student& student, std::ostream& output) const;
     void PrintStudentZone(const Student& student, std::ostream& output) const;
