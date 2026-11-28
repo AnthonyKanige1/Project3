@@ -1,7 +1,7 @@
 #pragma once
 
 #include <cstddef>
-#include <iosfwd>
+#include <iostream>
 #include <map>
 #include <string>
 #include <utility>
@@ -62,7 +62,7 @@ private:
     bool HasCourse(const std::string& code) const;
     bool Insert(const std::string& name, const std::string& id,int residence, const std::vector<std::string>& codes);
     bool Remove(const std::string& id);
-    bool DropClass(const std::string& id, conststd::string& code);
+    bool DropClass(const std::string& id, const std::string& code);
     bool ReplaceClass(const std::string& id, const std::string& oldCode, const std::string& newCode);
     std::size_t RemoveClass(const std::string& code);
     void PrintShortestEdges(const Student& student, std::ostream& output) const;
