@@ -168,7 +168,7 @@ bool Graph::IsConnected(int from, int to) const {
     }
     return false;
 }
-
+// Dijkstra's algorithm to find shortest walking times using open roads
 Graph::Paths Graph::ShortestPaths(int source) const {
     Paths paths;
     if (!HasLocation(source)) {
@@ -202,7 +202,7 @@ Graph::Paths Graph::ShortestPaths(int source) const {
     }
     return paths;
 }
-
+// collects vertices on shortest paths, then run Prim's MST on open edges between them
 Graph::Time Graph::StudentZoneCost(int residence, const std::vector<int>& destinations) const {
     Paths paths = ShortestPaths(residence);
     if (paths.distance.empty()) {
@@ -405,7 +405,7 @@ void CampusCompass::PrintStudentZone(const Student& student, std::ostream& outpu
     output << "Student Zone Cost For " << student.name << ": "
            << campus.StudentZoneCost(student.residence, destinations) << '\n';
 }
-
+// Sorts classes by start time and checks travel time between each pair 
 bool CampusCompass::VerifySchedule(const Student& student, std::ostream& output) const {
     if (student.classes.size() < 2) {
         return Status(false, output);
@@ -442,7 +442,7 @@ bool CampusCompass::VerifySchedule(const Student& student, std::ostream& output)
 bool CampusCompass::ParseCommand(const std::string& command) {
     return ParseCommand(command, std::cout);
 }
-
+// Parse and execute one input command
 bool CampusCompass::ParseCommand(const std::string& command, std::ostream& output) {
     std::istringstream input(command);
     std::string action;
