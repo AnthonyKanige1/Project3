@@ -10,7 +10,8 @@ int main() {
         return 1;
     }
     std::string line;
-    if (!std::getline(std::cin, line)) {
+    if (!std::getline(std::cin, line)) 
+    {
         std::cerr << "Missing command count.\n";
         return 1;
     }
@@ -28,7 +29,8 @@ int main() {
         return 1;
     }
     for (int i = 0; i < commandCount; ++i) {
-        if (!std::getline(std::cin, line)) {
+        if (!std::getline(std::cin, line)) 
+        {
             std::cerr << "Missing command line.\n";
             return 1;
         }
