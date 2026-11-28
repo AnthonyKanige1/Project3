@@ -40,7 +40,7 @@ private:
     std::map<int, std::string> locationNames;
 };
 
-// The command interface owns validation, students, and the course catalog.
+// handling commands and student data
 class CampusCompass {
 public:
     bool ParseCSV(const std::string& edgesFilepath, const std::string& classesFilepath);
